@@ -24,3 +24,20 @@ router.use("/exemplaires", createCrudRouter({
     prisma, model: "exemplaire", schema: schemas.exemplaire,
     include: { oeuvre: true, emprunts: true }
 }));
+
+router.use("/emprunts", createCrudRouter({
+  prisma, model: "emprunt", schema: schemas.emprunt,
+  include: { adherent: true, exemplaire: { include: { oeuvre: true } } }
+}));
+
+router.use("/reservations", createCrudRouter({
+  prisma, model: "reservation", schema: schemas.reservation,
+  include: { adherent: true, oeuvre: true }
+}));
+
+router.use("/categories", createCrudRouter({
+  prisma, model: "categorie", schema: schemas.categorie,
+  include: { oeuvres: { include: { oeuvre: true } } }
+}));
+
+module.exports = router;
