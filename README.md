@@ -141,8 +141,8 @@ Tests should cover:
 
 | Member | Responsibilities |
 |---|---|
-| Member A | To be completed |
-| Member B | To be completed |
+| HAMZA | CRUD: Adherent, Oeuvre, Exemplaire |
+| HASSAN | CRUD: Emprunt, Reservation, Categorie |
 
 Each member is responsible for at least three resources, including their Prisma models, CRUD routes, validation, error handling, and tests.
 
