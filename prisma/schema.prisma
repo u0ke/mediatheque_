@@ -25,3 +25,15 @@ model Adherent {
   updatedAt    DateTime      @updatedAt
 }
 
+model Oeuvre {
+  id           Int               @id @default(autoincrement())
+  titre        String
+  auteur       String
+  description  String?
+  annee        Int?
+  exemplaires  Exemplaire[]
+  reservations Reservation[]
+  categories   OeuvreCategorie[]
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+}
