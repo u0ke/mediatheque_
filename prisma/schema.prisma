@@ -71,3 +71,18 @@ model Reservation {
   oeuvre     Oeuvre            @relation(fields: [oeuvreId], references: [id])
   createdAt  DateTime          @default(now())
 }
+
+model Categorie {
+  id      Int               @id @default(autoincrement())
+  nom     String            @unique
+  oeuvres OeuvreCategorie[]
+}
+
+model OeuvreCategorie {
+  oeuvreId    Int
+  categorieId Int
+  oeuvre      Oeuvre    @relation(fields: [oeuvreId], references: [id])
+  categorie   Categorie @relation(fields: [categorieId], references: [id])
+
+  @@id([oeuvreId, categorieId])
+}
