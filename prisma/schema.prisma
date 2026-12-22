@@ -37,3 +37,15 @@ model Oeuvre {
   createdAt    DateTime          @default(now())
   updatedAt    DateTime          @updatedAt
 }
+
+model Exemplaire {
+  id         Int       @id @default(autoincrement())
+  code       String    @unique
+  disponible Boolean   @default(true)
+  oeuvreId   Int
+  oeuvre     Oeuvre    @relation(fields: [oeuvreId], references: [id])
+  emprunts   Emprunt[]
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+}
+
