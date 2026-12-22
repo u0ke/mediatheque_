@@ -23,7 +23,7 @@ const schemas = {
     auteur: z.string().trim().min(1),
     description: optionalText,
     annee: z.number().int().min(0).max(2100).optional().nullable(),
-    categoryIds: z.array(id).optional()
+    categorieIds: z.array(id).optional()
   }),
   exemplaire: makeSchemas({
     code: z.string().trim().min(1),
