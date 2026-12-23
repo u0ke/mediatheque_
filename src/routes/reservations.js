@@ -61,6 +61,25 @@ router.patch("/:id", validate(schemas.reservation.update), async (req, res, next
   }
 });
 
+// PUT /:id : remplacer les champs renseignes d'une reservation
+router.put("/:id", validate(schemas.reservation.create), async (req, res, next) => {
+  try {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id) || id <= 0) {
+      return res.status(400).json({ message: "ID invalide" });
+    }
+
+    const data = await prisma.reservation.update({
+      where: { id },
+      data: req.body,
+      include: { adherent: true, oeuvre: true }
+    });
+    res.status(200).json(data);
+  } catch (error) {
+    next(error);
+  }
+});
+
 // DELETE /:id : supprimer un reservation
 router.delete("/:id", async (req, res, next) => {
   try {

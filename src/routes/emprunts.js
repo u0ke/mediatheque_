@@ -61,6 +61,25 @@ router.patch("/:id", validate(schemas.emprunt.update), async (req, res, next) =>
   }
 });
 
+// PUT /:id : remplacer les champs renseignes d'un emprunt
+router.put("/:id", validate(schemas.emprunt.create), async (req, res, next) => {
+  try {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id) || id <= 0) {
+      return res.status(400).json({ message: "ID invalide" });
+    }
+
+    const data = await prisma.emprunt.update({
+      where: { id },
+      data: req.body,
+      include: { adherent: true, exemplaire: { include: { oeuvre: true } } }
+    });
+    res.status(200).json(data);
+  } catch (error) {
+    next(error);
+  }
+});
+
 // DELETE /:id : supprimer un emprunt
 router.delete("/:id", async (req, res, next) => {
   try {

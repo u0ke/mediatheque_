@@ -61,6 +61,25 @@ router.patch("/:id", validate(schemas.exemplaire.update), async (req, res, next)
   }
 });
 
+// PUT /:id : remplacer les champs renseignes d'un exemplaire
+router.put("/:id", validate(schemas.exemplaire.create), async (req, res, next) => {
+  try {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id) || id <= 0) {
+      return res.status(400).json({ message: "ID invalide" });
+    }
+
+    const data = await prisma.exemplaire.update({
+      where: { id },
+      data: req.body,
+      include: { oeuvre: true }
+    });
+    res.status(200).json(data);
+  } catch (error) {
+    next(error);
+  }
+});
+
 // DELETE /:id : supprimer un exemplaire
 router.delete("/:id", async (req, res, next) => {
   try {

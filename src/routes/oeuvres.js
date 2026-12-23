@@ -111,6 +111,36 @@ router.patch("/:id", validate(schemas.oeuvre.update), async (req, res, next) => 
   }
 });
 
+// PUT /:id : remplacer les champs renseignes d'une oeuvre
+router.put("/:id", validate(schemas.oeuvre.create), async (req, res, next) => {
+  try {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id) || id <= 0) {
+      return res.status(400).json({ message: "ID invalide" });
+    }
+
+    const { categorieIds, ...champsOeuvre } = req.body;
+    const data = await prisma.oeuvre.update({
+      where: { id },
+      data: {
+        ...champsOeuvre,
+        ...(categorieIds !== undefined ? {
+          categories: {
+            deleteMany: {},
+            create: categorieIds.map((idCategorie) => ({
+              categorie: { connect: { id: idCategorie } }
+            }))
+          }
+        } : {})
+      },
+      include: { exemplaires: true, reservations: true, categories: { include: { categorie: true } } }
+    });
+    res.status(200).json(data);
+  } catch (error) {
+    next(error);
+  }
+});
+
 // DELETE /:id : supprimer un oeuvre
 router.delete("/:id", async (req, res, next) => {
   try {

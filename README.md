@@ -4,6 +4,10 @@ A RESTful API for managing a media library (Médiathèque), developed as a group
 
 The API allows the management of members, media works, physical copies, loans, reservations, and categories.
 
+## Admin dashboard
+
+Start the API with `npm run dev`, then open `http://localhost:3000` (or the port configured in `PORT`). The Tailwind dashboard lets you browse, create, update, and delete records, and includes a request console for testing GET, POST, PUT, PATCH, and DELETE. Set the API base URL in the console if the API is hosted elsewhere.
+
 ## 🚀 Technologies
 
 - **Node.js** – JavaScript runtime.

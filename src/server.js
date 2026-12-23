@@ -1,6 +1,7 @@
 require("dotenv").config();
 
 const express = require("express");
+const path = require("path");
 const prisma = require("./config/prisma");
 const apiRoutes = require("./routes");
 const notFound = require("./middlewares/notFound");
@@ -10,6 +11,7 @@ const app = express();
 const PORT = process.env.PORT;
 
 app.use(express.json());
+app.use(express.static(path.join(__dirname, "..", "public")));
 
 app.get("/", (req, res) => {
     res.json({

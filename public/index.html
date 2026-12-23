@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f5">
+    <title>Mediatheque | Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      body { font-family: "DM Sans", sans-serif; }
+      h1, h2, h3, .font-display { font-family: "Manrope", sans-serif; }
+      ::selection { background: #d7eddf; }
+      .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+      .scrollbar-thin::-webkit-scrollbar-thumb { background: #d5d9d4; border-radius: 999px; }
+    </style>
+  </head>
+  <body class="min-h-screen bg-[#f6f7f5] text-[#202722]">
+    <div class="min-h-screen lg:grid lg:grid-cols-[244px_minmax(0,1fr)]">
+      <aside class="border-b border-[#e6e9e5] bg-white lg:fixed lg:inset-y-0 lg:w-[244px] lg:border-b-0 lg:border-r">
+        <div class="flex items-center justify-between px-5 py-5 lg:px-6 lg:py-7">
+          <a href="/" class="flex items-center gap-3">
+            <span class="grid h-10 w-10 place-items-center rounded-xl bg-[#183d2d] text-lg text-white">✳</span>
+            <span><span class="block font-display text-sm font-extrabold tracking-tight">Médiathèque</span><span class="mt-0.5 block text-[11px] text-[#89918b]">ADMIN CONSOLE</span></span>
+          </a>
+          <span class="rounded-full bg-[#eaf4ed] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-[#39734e] lg:hidden">API tools</span>
+        </div>
+        <div class="px-4 pb-5 lg:px-4">
+          <p class="mb-2 px-3 text-[10px] font-bold uppercase tracking-[.16em] text-[#9ba29d]">Workspace</p>
+          <nav id="resource-nav" class="grid grid-cols-2 gap-1 lg:grid-cols-1"></nav>
+          <div class="mt-7 hidden rounded-2xl bg-[#f5f7f4] p-4 lg:block">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold">API connection</span>
+              <span id="connection-dot" class="h-2 w-2 rounded-full bg-[#aab1ac]"></span>
+            </div>
+            <p id="connection-label" class="mt-2 text-[11px] leading-5 text-[#838d86]">Checking endpoint…</p>
+            <button id="check-connection" class="mt-3 text-xs font-bold text-[#39734e] hover:text-[#183d2d]">Check status ↗</button>
+          </div>
+          <p class="mt-8 hidden px-3 text-[10px] text-[#a2a9a4] lg:block">MEDIATHEQUE · CRUD WORKSPACE</p>
+        </div>
+      </aside>
+
+      <main class="min-w-0 lg:col-start-2">
+        <header class="sticky top-0 z-10 border-b border-[#e6e9e5] bg-[#f6f7f5]/95 backdrop-blur">
+          <div class="mx-auto flex max-w-[1500px] items-center justify-between gap-4 px-5 py-4 sm:px-8 lg:px-10">
+            <div class="min-w-0">
+              <p class="text-[11px] font-semibold uppercase tracking-[.15em] text-[#8b948e]">Library management</p>
+              <h1 id="page-title" class="mt-1 truncate font-display text-xl font-extrabold tracking-tight sm:text-2xl">Overview</h1>
+            </div>
+            <div class="flex items-center gap-2 sm:gap-3">
+              <button id="refresh-button" class="rounded-xl border border-[#dfe4df] bg-white px-3.5 py-2.5 text-xs font-bold text-[#4c5750] shadow-sm transition hover:border-[#bac8bd] sm:px-4">↻ <span class="hidden sm:inline">Refresh</span></button>
+              <button id="create-button" class="rounded-xl bg-[#183d2d] px-3.5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#24563e] sm:px-4">＋ <span class="hidden sm:inline">Add record</span><span class="sm:hidden">Add</span></button>
+            </div>
+          </div>
+        </header>
+
+        <div class="mx-auto max-w-[1500px] space-y-6 px-5 py-6 sm:px-8 sm:py-8 lg:px-10">
+          <section class="grid gap-4 sm:grid-cols-3">
+            <div class="rounded-2xl border border-[#e5e9e4] bg-white p-5 shadow-[0_2px_8px_rgba(27,42,32,.025)]">
+              <div class="flex items-start justify-between"><p class="text-xs font-semibold text-[#79837c]">Records in view</p><span class="grid h-8 w-8 place-items-center rounded-lg bg-[#edf5ef] text-[#39734e]">▤</span></div>
+              <p id="record-count" class="mt-3 font-display text-3xl font-extrabold tracking-tight">—</p>
+              <p class="mt-1 text-[11px] text-[#9aa19c]">Current resource</p>
+            </div>
+            <div class="rounded-2xl border border-[#e5e9e4] bg-white p-5 shadow-[0_2px_8px_rgba(27,42,32,.025)]">
+              <div class="flex items-start justify-between"><p class="text-xs font-semibold text-[#79837c]">Current endpoint</p><span class="grid h-8 w-8 place-items-center rounded-lg bg-[#f2f1e9] text-[#91834a]">⌘</span></div>
+              <p id="endpoint-label" class="mt-4 truncate font-mono text-sm font-semibold">/api/oeuvres</p>
+              <p class="mt-1 text-[11px] text-[#9aa19c]">REST resource path</p>
+            </div>
+            <div class="rounded-2xl border border-[#e5e9e4] bg-white p-5 shadow-[0_2px_8px_rgba(27,42,32,.025)]">
+              <div class="flex items-start justify-between"><p class="text-xs font-semibold text-[#79837c]">Available operations</p><span class="grid h-8 w-8 place-items-center rounded-lg bg-[#f2edf5] text-[#805a8e]">↗</span></div>
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                <span class="rounded-md bg-[#eaf4ed] px-2 py-1 font-mono text-[10px] font-bold text-[#39734e]">GET</span><span class="rounded-md bg-[#edf1fa] px-2 py-1 font-mono text-[10px] font-bold text-[#506caa]">POST</span><span class="rounded-md bg-[#f8f2e7] px-2 py-1 font-mono text-[10px] font-bold text-[#9b7634]">PUT</span><span class="rounded-md bg-[#f8f2e7] px-2 py-1 font-mono text-[10px] font-bold text-[#9b7634]">PATCH</span><span class="rounded-md bg-[#faeeee] px-2 py-1 font-mono text-[10px] font-bold text-[#a75454]">DELETE</span>
+              </div>
+              <p class="mt-1 text-[11px] text-[#9aa19c]">Test without Postman</p>
+            </div>
+          </section>
+
+          <section class="grid items-start gap-6 xl:grid-cols-[minmax(0,1.65fr)_minmax(320px,.85fr)]">
+            <div class="min-w-0 rounded-2xl border border-[#e5e9e4] bg-white shadow-[0_2px_8px_rgba(27,42,32,.025)]">
+              <div class="flex flex-col gap-3 border-b border-[#edf0ec] px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+                <div><h2 class="font-display text-sm font-extrabold">Records</h2><p id="resource-description" class="mt-1 text-xs text-[#8a938c]">Browse and manage this resource.</p></div>
+                <label class="relative block sm:w-56"><span class="absolute left-3 top-2.5 text-[#a0a8a2]">⌕</span><input id="search-input" type="search" placeholder="Search records…" class="w-full rounded-lg border border-[#e5e9e4] bg-[#fbfcfa] py-2 pl-9 pr-3 text-xs outline-none transition focus:border-[#9bb7a2]"></label>
+              </div>
+              <div class="scrollbar-thin max-w-full overflow-x-auto">
+                <table class="w-full min-w-[620px] text-left">
+                  <thead id="table-head" class="bg-[#fafbf9] text-[10px] font-bold uppercase tracking-[.12em] text-[#9aa19c]"></thead>
+                  <tbody id="table-body" class="divide-y divide-[#f0f2ef] text-xs"></tbody>
+                </table>
+              </div>
+              <div id="empty-state" class="hidden px-6 py-14 text-center"><div class="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-[#f2f5f1] text-xl text-[#75867a]">▤</div><p class="mt-4 text-sm font-bold">Nothing here yet</p><p class="mt-1 text-xs text-[#929b94]">Create your first record or check your API connection.</p></div>
+              <div class="flex items-center justify-between border-t border-[#edf0ec] px-5 py-3.5 text-[11px] text-[#8f9891] sm:px-6"><span id="table-caption">Loading records…</span><span>Showing current page</span></div>
+            </div>
+
+            <div class="space-y-5">
+              <section class="rounded-2xl border border-[#e5e9e4] bg-white shadow-[0_2px_8px_rgba(27,42,32,.025)]">
+                <div class="border-b border-[#edf0ec] px-5 py-4"><div class="flex items-center justify-between"><h2 class="font-display text-sm font-extrabold">API request</h2><span class="rounded-md bg-[#f1f3f0] px-2 py-1 font-mono text-[9px] font-bold text-[#69746c]">LIVE</span></div><p class="mt-1 text-xs text-[#8a938c]">Send CRUD requests to your API.</p></div>
+                <div class="space-y-4 p-5">
+                  <label class="block"><span class="mb-1.5 block text-[10px] font-bold uppercase tracking-[.1em] text-[#8b948e]">API base URL</span><input id="api-base" type="url" class="w-full rounded-lg border border-[#e5e9e4] bg-[#fbfcfa] px-3 py-2.5 font-mono text-[11px] outline-none focus:border-[#9bb7a2]"></label>
+                  <div class="grid grid-cols-[105px_minmax(0,1fr)] gap-2">
+                    <label><span class="mb-1.5 block text-[10px] font-bold uppercase tracking-[.1em] text-[#8b948e]">Method</span><select id="request-method" class="w-full rounded-lg border border-[#e5e9e4] bg-[#fbfcfa] px-2.5 py-2.5 text-xs font-bold outline-none focus:border-[#9bb7a2]"><option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option></select></label>
+                    <label><span class="mb-1.5 block text-[10px] font-bold uppercase tracking-[.1em] text-[#8b948e]">Record ID <span class="font-normal normal-case tracking-normal">(for item actions)</span></span><input id="request-id" type="number" min="1" placeholder="e.g. 12" class="w-full rounded-lg border border-[#e5e9e4] bg-[#fbfcfa] px-3 py-2.5 font-mono text-xs outline-none focus:border-[#9bb7a2]"></label>
+                  </div>
+                  <label id="body-field" class="block"><span class="mb-1.5 flex items-center justify-between text-[10px] font-bold uppercase tracking-[.1em] text-[#8b948e]"><span>JSON body</span><button id="format-json" type="button" class="font-semibold normal-case tracking-normal text-[#39734e]">Format</button></span><textarea id="request-body" rows="8" spellcheck="false" class="scrollbar-thin w-full resize-y rounded-lg border border-[#e5e9e4] bg-[#fbfcfa] px-3 py-2.5 font-mono text-[11px] leading-5 outline-none focus:border-[#9bb7a2]"></textarea></label>
+                  <button id="send-request" class="flex w-full items-center justify-center gap-2 rounded-xl bg-[#183d2d] px-4 py-3 text-xs font-bold text-white transition hover:bg-[#24563e]"><span>Send request</span><span>↗</span></button>
+                  <div id="request-result" class="hidden overflow-hidden rounded-xl border border-[#e7ebe6]">
+                    <div class="flex items-center justify-between bg-[#f8faf7] px-3.5 py-2.5"><span class="text-[10px] font-bold uppercase tracking-[.1em] text-[#737e76]">Response</span><span id="response-status" class="rounded-md px-2 py-1 font-mono text-[10px] font-bold"></span></div>
+                    <pre id="response-body" class="scrollbar-thin max-h-64 overflow-auto bg-[#fbfcfa] p-3.5 font-mono text-[10px] leading-5 text-[#465149]"></pre>
+                  </div>
+                </div>
+              </section>
+              <section class="rounded-2xl border border-[#e5e9e4] bg-white p-5 shadow-[0_2px_8px_rgba(27,42,32,.025)]">
+                <h3 class="font-display text-xs font-extrabold">Quick tip</h3><p class="mt-2 text-xs leading-5 text-[#858f88]">Use <span class="font-mono font-bold text-[#536259]">GET</span> to read, <span class="font-mono font-bold text-[#536259]">POST</span> to add, <span class="font-mono font-bold text-[#536259]">PUT</span> to update required fields, and <span class="font-mono font-bold text-[#536259]">PATCH</span> for partial updates. Click a row to read it by ID.</p>
+              </section>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <dialog id="record-dialog" class="w-[min(560px,calc(100%-32px))] rounded-2xl border border-[#e5e9e4] p-0 shadow-2xl backdrop:bg-[#112218]/40">
+      <form id="record-form">
+        <div class="flex items-center justify-between border-b border-[#edf0ec] px-6 py-5"><div><p id="dialog-eyebrow" class="text-[10px] font-bold uppercase tracking-[.15em] text-[#8b948e]">New record</p><h2 id="dialog-title" class="mt-1 font-display text-lg font-extrabold">Add record</h2></div><button type="button" id="close-dialog" class="grid h-8 w-8 place-items-center rounded-lg text-lg text-[#89928b] hover:bg-[#f2f4f1]">×</button></div>
+        <div id="form-fields" class="scrollbar-thin max-h-[65vh] space-y-4 overflow-y-auto px-6 py-5"></div>
+        <div class="flex items-center justify-between border-t border-[#edf0ec] bg-[#fbfcfa] px-6 py-4"><p id="form-error" class="max-w-[65%] text-xs text-[#ad5555]"></p><div class="flex gap-2"><button type="button" id="cancel-dialog" class="rounded-lg border border-[#dfe4df] bg-white px-4 py-2 text-xs font-bold text-[#58635b]">Cancel</button><button type="submit" class="rounded-lg bg-[#183d2d] px-4 py-2 text-xs font-bold text-white hover:bg-[#24563e]">Save record</button></div></div>
+      </form>
+    </dialog>
+    <div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-30 translate-y-3 rounded-xl bg-[#202b23] px-4 py-3 text-xs font-semibold text-white opacity-0 shadow-xl transition-all"></div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

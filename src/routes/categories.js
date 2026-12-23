@@ -61,6 +61,25 @@ router.patch("/:id", validate(schemas.categorie.update), async (req, res, next) 
   }
 });
 
+// PUT /:id : remplacer les champs renseignes d'une categorie
+router.put("/:id", validate(schemas.categorie.create), async (req, res, next) => {
+  try {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id) || id <= 0) {
+      return res.status(400).json({ message: "ID invalide" });
+    }
+
+    const data = await prisma.categorie.update({
+      where: { id },
+      data: req.body,
+      include: { oeuvres: { include: { oeuvre: true } } }
+    });
+    res.status(200).json(data);
+  } catch (error) {
+    next(error);
+  }
+});
+
 // DELETE /:id : supprimer un categorie
 router.delete("/:id", async (req, res, next) => {
   try {

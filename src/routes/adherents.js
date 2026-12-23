@@ -61,6 +61,24 @@ router.patch("/:id", validate(schemas.adherent.update), async (req, res, next) =
   }
 });
 
+// PUT /:id : remplacer les champs renseignes d'un adherent
+router.put("/:id", validate(schemas.adherent.create), async (req, res, next) => {
+  try {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id) || id <= 0) {
+      return res.status(400).json({ message: "ID invalide" });
+    }
+
+    const data = await prisma.adherent.update({
+      where: { id },
+      data: req.body
+    });
+    res.status(200).json(data);
+  } catch (error) {
+    next(error);
+  }
+});
+
 // DELETE /:id : supprimer un adherent
 router.delete("/:id", async (req, res, next) => {
   try {
